@@ -33,7 +33,7 @@ It writes with **Claude** when an Anthropic API key is set. Without one, a **bui
 - **Creative library:** save with folders and tags, then search, filter by tool, mark favourites, edit, delete, and **reuse the inputs** of any saved creative.
 - **Brand kit:** your brand name, voice and words to avoid. Claude follows it in every generation.
 - **Dashboard:** generations over the last 14 days, usage per tool, saved creatives and favourites.
-- **Accounts, light and dark mode, and phone-sized screens.**
+- **Accounts, light and dark mode, and phone-sized screens.** It installs on a phone as an app (manifest, icons, service worker).
 
 | Dashboard | Darija ad copy |
 |---|---|
@@ -57,6 +57,19 @@ npm start          # builds the web app and serves everything on http://localhos
 ```
 
 For development with hot reload, run `npm run dev` and open http://localhost:5173.
+
+### On your phone, as an app
+
+AdGenius is an installable web app (PWA): icon, full screen, home-screen shortcuts.
+
+1. Start it in **phone mode**: double-click `Start AdGenius (phone).bat`, or run `npm run phone`. If Windows asks, allow Node.js on **private networks**.
+2. Connect the phone to the **same Wi-Fi** as the computer.
+3. Scan the QR code shown in the terminal, or in the app under **Use on your phone**. You can also type the address it shows, such as `http://192.168.1.51:5180`.
+4. Add it to the home screen:
+   - **iPhone (Safari):** Share → Add to Home Screen.
+   - **Android (Chrome):** ⋮ → Add to Home screen.
+
+The computer must stay on and connected while you use the phone. In phone mode, anyone on the same Wi-Fi can open the app, so use it on a network you trust.
 
 **Demo account:** `demo@adgenius.test` / `Demo123!`. Its library and two weeks of usage are created on first start. Or create your own account; guests can generate without one but can't save.
 

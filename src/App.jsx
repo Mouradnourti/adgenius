@@ -7,7 +7,7 @@ import Dashboard from './components/Dashboard'
 import Generator from './components/Generator'
 import Library from './components/Library'
 import VideoBuilder from './components/VideoBuilder'
-import { AuthModal, EditModal, SettingsModal, ViewModal } from './components/Modals'
+import { AuthModal, EditModal, PhoneModal, SettingsModal, ViewModal } from './components/Modals'
 
 const store = {
   get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } },
@@ -15,7 +15,11 @@ const store = {
 }
 
 export default function App() {
-  const [page, setPage] = useState('dashboard')
+  // Home-screen shortcuts open a tool directly (?tool=script, ?tool=video).
+  const [page, setPage] = useState(() => {
+    const tool = new URLSearchParams(window.location.search).get('tool')
+    return ['script', 'copy', 'flow', 'keywords', 'video', 'library'].includes(tool) ? tool : 'dashboard'
+  })
   const [theme, setTheme] = useState(() => store.get('ag-theme', 'light'))
   const [rtl, setRtl] = useState(() => store.get('ag-rtl', false))
   const [favorites, setFavorites] = useState(() => store.get('ag-favorites', ['script', 'flow']))
@@ -92,6 +96,7 @@ export default function App() {
       {modal?.type === 'auth' && <AuthModal ctx={ctx} message={modal.message} onClose={() => setModal(null)} />}
       {modal?.type === 'settings' && <SettingsModal ctx={ctx} onClose={() => setModal(null)} />}
       {modal?.type === 'edit' && <EditModal ctx={ctx} creative={modal.creative} onClose={() => setModal(null)} />}
+      {modal?.type === 'phone' && <PhoneModal ctx={ctx} onClose={() => setModal(null)} />}
       {modal?.type === 'view' && <ViewModal ctx={ctx} creative={modal.creative} onClose={() => setModal(null)} />}
     </div>
   )

@@ -15,6 +15,8 @@ if (fs.existsSync(envFile)) {
 }
 
 export const PORT = Number(process.env.PORT || 5180)
+// 127.0.0.1: this computer only (default). 0.0.0.0 (or --phone): phone mode, reachable from devices on the same Wi-Fi.
+export const HOST = process.env.HOST || (process.argv.includes('--phone') ? '0.0.0.0' : '127.0.0.1')
 export const DATA_DIR = process.env.ADGENIUS_DATA_DIR || path.join(ROOT, 'data')
 export const UPLOAD_DIR = path.join(DATA_DIR, 'uploads')
 export const MODEL = process.env.ADGENIUS_MODEL || 'claude-opus-5-5'

@@ -170,7 +170,7 @@ export default function VideoBuilder({ ctx }) {
         <div className="eyebrow"><span className="eyebrow-dot" /> VIDEO STUDIO</div>
         <div className="tool-title">
           <span className="tool-icon green"><Film size={23} strokeWidth={1.8} /></span>
-          <div><h1>Video Builder</h1><p>Turn a script into a ready-to-post video ad, rendered on your computer.</p></div>
+          <div><h1>Video Builder</h1><p>Turn a script into a ready-to-post video ad, rendered on your device.</p></div>
         </div>
       </div>
 
@@ -285,7 +285,7 @@ export default function VideoBuilder({ ctx }) {
               {render?.url ? <><RefreshCw size={15} /> Render again</> : <><Clapperboard size={15} /> Render video</>}
             </button>
           </div>
-          <p className="form-note"><Music size={13} /> Music is generated in your browser, free to use. Nothing is uploaded: the video is made on your computer.</p>
+          <p className="form-note"><Music size={13} /> Music is generated in your browser, free to use. Nothing is uploaded: the video is made on your device.</p>
         </section>
       </div>
       <div className="tip"><Film size={17} /><span><strong>A little tip:</strong> Keep each caption short: 6 to 12 words per scene reads best on a phone. {isRtl(scenes[0]?.text) ? 'Arabic and Darija captions are drawn right to left.' : ''}</span></div>

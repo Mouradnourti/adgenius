@@ -63,9 +63,9 @@ export function createApp() {
 
   // ------------------------------------------------------------ status & auth
 
-  app.get('/api/status', (_req, res) => {
+  app.get('/api/status', (req, res) => {
     const engine = engineName()
-    res.json({ engine, model: engine === 'claude' ? MODEL : null, demo: { email: DEMO.email, password: DEMO.password } })
+    res.json({ engine, model: engine === 'claude' ? MODEL : null, demo: { email: DEMO.email, password: DEMO.password }, phone: req.app.locals.phone || null })
   })
 
   app.post('/api/auth/signup', (req, res) => {
@@ -257,6 +257,8 @@ export function createApp() {
 
   const dist = path.join(ROOT, 'dist')
   if (fs.existsSync(dist)) {
+    // The service worker and manifest must always be fresh so app updates reach installed phones.
+    app.get(['/sw.js', '/manifest.webmanifest'], (_req, res, next) => { res.set('Cache-Control', 'no-cache'); next() })
     app.use(express.static(dist, { index: false, maxAge: '1h' }))
     app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')))
   }

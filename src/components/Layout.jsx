@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ArrowRight, ChevronDown, ChevronRight, Cpu, Film, FolderHeart, HelpCircle, LayoutGrid, LogIn, LogOut, Menu, Moon, Search, Settings, Sparkles, Sun, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronRight, Cpu, Film, FolderHeart, HelpCircle, LayoutGrid, LogIn, LogOut, Menu, Moon, Search, Settings, Smartphone, Sparkles, Sun, X } from 'lucide-react'
 import { TOOLS, toolById } from '../tools'
 
 export function initials(user) {
@@ -51,6 +51,7 @@ export function Sidebar({ ctx }) {
           <p>{status.engine === 'claude' ? 'Your ads are written by Claude, streamed live.' : 'Add an Anthropic API key in .env to write with Claude.'}</p>
           <button onClick={() => go('script')}>Start creating <ArrowRight size={14} /></button>
         </div>
+        <button className="nav-item bottom-item" onClick={() => setModal({ type: 'phone' })}><Smartphone size={18} /><span>Use on your phone</span>{status.phone?.urls?.length > 0 && <em className="live-dot" title="Phone mode is on" />}</button>
         <button className="nav-item bottom-item" onClick={() => setModal({ type: 'settings' })}><Settings size={18} /><span>Settings &amp; brand kit</span></button>
         <a className="nav-item bottom-item" href="https://github.com/Mouradnourti/adgenius#readme" target="_blank" rel="noreferrer"><HelpCircle size={18} /><span>Help &amp; docs</span></a>
         <div className="side-user">

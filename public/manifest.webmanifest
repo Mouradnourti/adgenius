@@ -1,0 +1,20 @@
+{
+  "name": "AdGenius · AI ad studio",
+  "short_name": "AdGenius",
+  "description": "Video ad scripts, ad copy, Google Flow prompts and MP4 video ads, in English, French or Moroccan Darija.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f9f6",
+  "theme_color": "#172722",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Script Generator", "url": "/?tool=script" },
+    { "name": "Video Builder", "url": "/?tool=video" }
+  ]
+}

@@ -158,3 +158,42 @@ export function ViewModal({ ctx, creative: c, onClose }) {
     </Modal>
   )
 }
+
+export function PhoneModal({ ctx, onClose }) {
+  const { status } = ctx
+  const phone = status.phone
+  const here = window.location.hostname
+  const onPhoneAlready = here !== 'localhost' && here !== '127.0.0.1'
+  return (
+    <Modal onClose={onClose} className="phone-modal" label="Use AdGenius on your phone">
+      <div className="section-kicker">MOBILE APP</div>
+      <h2>Use AdGenius on your phone</h2>
+      {onPhoneAlready ? (
+        <p>You're already on the network address. Add AdGenius to your home screen to open it like an app (steps below).</p>
+      ) : phone?.urls?.length ? (
+        <>
+          <p>Phone mode is on. Connect your phone to the <b>same Wi-Fi</b> as this computer, then scan the code with the camera.</p>
+          <div className="phone-qr">
+            {phone.qr && <div className="qr" dangerouslySetInnerHTML={{ __html: phone.qr }} />}
+            <div><small>Or type this address in the phone's browser:</small>{phone.urls.map((u) => <code key={u}>{u}</code>)}</div>
+          </div>
+        </>
+      ) : (
+        <div className="phone-off">
+          <p>Phone mode is off: AdGenius only answers on this computer right now.</p>
+          <ol>
+            <li>Close this AdGenius window.</li>
+            <li>Double-click <b>Start AdGenius (phone).bat</b> in the AdGenius folder (or run <code>npm run phone</code>).</li>
+            <li>If Windows asks whether to allow Node.js on private networks, click <b>Allow</b>.</li>
+            <li>Open this window again: the QR code for your phone appears here.</li>
+          </ol>
+        </div>
+      )}
+      <div className="install-steps">
+        <div><strong>iPhone (Safari)</strong><span>Tap Share <b>⎙</b>, then <b>Add to Home Screen</b>.</span></div>
+        <div><strong>Android (Chrome)</strong><span>Tap the menu <b>⋮</b>, then <b>Add to Home screen</b> (or <b>Install app</b>).</span></div>
+      </div>
+      <p className="phone-note">AdGenius runs on this computer: keep it on and on the same Wi-Fi while you use the phone. To use it anywhere, it can be put online.</p>
+    </Modal>
+  )
+}

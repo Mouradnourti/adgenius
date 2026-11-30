@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowRight, ArrowUpRight, Bookmark, ChevronRight, Plus, Sparkles, Star, Zap } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Bookmark, ChevronRight, Film, Plus, Sparkles, Star, Zap } from 'lucide-react'
 import { TOOLS, toolById } from '../tools'
 import { ToolIcon } from './Layout'
 
@@ -89,6 +89,12 @@ export default function Dashboard({ ctx }) {
           </button>
         ))}
       </div>
+
+      <button className="video-banner" onClick={() => go('video')}>
+        <span className="video-banner-icon"><Film size={22} /></span>
+        <span className="video-banner-text"><strong>New: turn your scripts into videos</strong><small>Animated captions, your product photo, brand colours and music, exported as an MP4 ready for Reels and TikTok.</small></span>
+        <span className="try-link">Open Video Builder <ArrowRight size={14} /></span>
+      </button>
 
       <div className="bottom-grid">
         <section className="panel projects">

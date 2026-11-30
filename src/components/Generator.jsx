@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Check, Copy, Download, Eye, ImagePlus, Pencil, RefreshCw, Save, Sparkles, Square, Star, Wand2, X, Zap } from 'lucide-react'
+import { ArrowRight, Check, Copy, Download, Eye, Film, ImagePlus, Pencil, RefreshCw, Save, Sparkles, Square, Star, Wand2, X, Zap } from 'lucide-react'
 import { api, generate, readImage } from '../api'
 import { plain, Rendered } from '../markup'
 import { EXAMPLES, FIELDS, LABELS, OPTIONS, PLACEHOLDERS, RTL_LANGS, TIPS, toolById } from '../tools'
@@ -28,7 +28,7 @@ function Field({ name, tool, value, onChange }) {
 }
 
 export default function Generator({ ctx }) {
-  const { page: toolId, forms, setForms, favorites, toggleFavorite, user, status, notify, refresh, requireUser } = ctx
+  const { page: toolId, forms, setForms, favorites, toggleFavorite, user, status, notify, refresh, requireUser, makeVideo } = ctx
   const tool = toolById(toolId)
   const form = forms[toolId]
   const [result, setResult] = useState('')
@@ -181,6 +181,7 @@ export default function Generator({ ctx }) {
                   </div>
                   <div className="result-actions">
                     <button className="secondary" onClick={run}><RefreshCw size={15} /> Regenerate</button>
+                    {toolId === 'script' && <button className="secondary" onClick={() => makeVideo({ title: meta?.title || form.product || 'Video script', content: result, inputs: form })}><Film size={15} /> Make a video</button>}
                     <button className="primary" onClick={save} disabled={saved}>{saved ? <><Check size={15} /> Saved</> : <><Save size={15} /> Save creative</>}</button>
                   </div>
                 </>

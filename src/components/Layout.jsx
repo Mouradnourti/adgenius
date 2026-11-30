@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ArrowRight, ChevronDown, ChevronRight, Cpu, FolderHeart, HelpCircle, LayoutGrid, LogIn, LogOut, Menu, Moon, Search, Settings, Sparkles, Sun, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronRight, Cpu, Film, FolderHeart, HelpCircle, LayoutGrid, LogIn, LogOut, Menu, Moon, Search, Settings, Sparkles, Sun, X } from 'lucide-react'
 import { TOOLS, toolById } from '../tools'
 
 export function initials(user) {
@@ -40,6 +40,10 @@ export function Sidebar({ ctx }) {
           <button key={t.id} className={`nav-item ${page === t.id ? 'active' : ''}`} onClick={() => go(t.id)}><t.icon size={18} /><span>{t.short}</span></button>
         ))}
       </nav>
+      <div className="nav-label tools-label">STUDIO <span className="new-pill">NEW</span></div>
+      <nav>
+        <button className={`nav-item ${page === 'video' ? 'active' : ''}`} onClick={() => go('video')}><Film size={18} /><span>Video Builder</span></button>
+      </nav>
       <div className="sidebar-bottom">
         <div className="side-promo">
           <div className="promo-spark"><Sparkles size={17} /></div>
@@ -62,7 +66,7 @@ export function Sidebar({ ctx }) {
 export function Header({ ctx }) {
   const { page, go, theme, setTheme, user, setModal, setMobileNav, setLibrarySearch, status } = ctx
   const [search, setSearch] = useState('')
-  const title = toolById(page)?.short || (page === 'library' ? 'Creative Library' : 'Overview')
+  const title = toolById(page)?.short || { library: 'Creative Library', video: 'Video Builder' }[page] || 'Overview'
   return (
     <header className="topbar">
       <div className="header-left">

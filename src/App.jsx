@@ -6,6 +6,7 @@ import { Header, Sidebar } from './components/Layout'
 import Dashboard from './components/Dashboard'
 import Generator from './components/Generator'
 import Library from './components/Library'
+import VideoBuilder from './components/VideoBuilder'
 import { AuthModal, EditModal, SettingsModal, ViewModal } from './components/Modals'
 
 const store = {
@@ -25,6 +26,7 @@ export default function App() {
   const [stats, setStats] = useState(null)
   const [forms, setForms] = useState(DEFAULTS)
   const [librarySearch, setLibrarySearch] = useState('')
+  const [videoSource, setVideoSource] = useState(null) // a script to turn into a video
   const [mobileNav, setMobileNav] = useState(false)
   const [modal, setModal] = useState(null) // { type: 'auth' | 'settings' | 'edit' | 'view', ... }
   const [toast, setToast] = useState('')
@@ -66,7 +68,8 @@ export default function App() {
 
   const ctx = {
     page, go, theme, setTheme, rtl, setRtl, favorites, status, user, setUser, creatives, stats, refresh, forms, setForms,
-    librarySearch, setLibrarySearch, mobileNav, setMobileNav, setModal, notify: setToast, signOut,
+    librarySearch, setLibrarySearch, videoSource,
+    makeVideo: (source) => { setVideoSource(source); go('video') }, mobileNav, setMobileNav, setModal, notify: setToast, signOut,
     toggleFavorite: (id) => setFavorites((x) => (x.includes(id) ? x.filter((i) => i !== id) : [...x, id])),
     requireUser: (message) => { if (user) return true; setModal({ type: 'auth', message }); return false },
   }
@@ -80,6 +83,7 @@ export default function App() {
           {!ready ? <div className="page-loading"><span className="spinner" /></div>
             : page === 'dashboard' ? <Dashboard ctx={ctx} />
             : page === 'library' ? <Library ctx={ctx} />
+            : page === 'video' ? <VideoBuilder key={videoSource?.title || 'video'} ctx={ctx} />
             : <Generator key={page} ctx={ctx} />}
         </main>
       </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { ArrowRight, Copy, Globe, Moon, RotateCcw, Save, Sparkles, Sun, X } from 'lucide-react'
+import { ArrowRight, Copy, Film, Globe, Moon, RotateCcw, Save, Sparkles, Sun, X } from 'lucide-react'
 import { api } from '../api'
 import { plain, Rendered } from '../markup'
 import { toolById } from '../tools'
@@ -141,7 +141,7 @@ export function EditModal({ ctx, creative, onClose }) {
 }
 
 export function ViewModal({ ctx, creative: c, onClose }) {
-  const { go, setModal, notify } = ctx
+  const { go, setModal, notify, makeVideo } = ctx
   const tool = toolById(c.tool)
   return (
     <Modal onClose={onClose} className="view-modal" label={c.title}>
@@ -152,6 +152,7 @@ export function ViewModal({ ctx, creative: c, onClose }) {
       <div className="result-actions">
         <button className="secondary" onClick={async () => { try { await navigator.clipboard.writeText(plain(c.content)); notify('Copied to the clipboard.') } catch { notify('Could not copy.') } }}><Copy size={15} /> Copy</button>
         <button className="secondary" onClick={() => setModal({ type: 'edit', creative: c })}>Edit</button>
+        {c.tool === 'script' && <button className="secondary" onClick={() => { onClose(); makeVideo({ title: c.title, content: c.content, inputs: c.inputs }) }}><Film size={15} /> Make a video</button>}
         <button className="primary" onClick={() => { onClose(); go(c.tool, { inputs: c.inputs }) }}><RotateCcw size={15} /> Reuse inputs</button>
       </div>
     </Modal>

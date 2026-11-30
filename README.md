@@ -1,6 +1,6 @@
 # AdGenius — AI ad studio
 
-AdGenius writes video ad scripts, Facebook and Instagram ad copy, Google Flow (Veo) video prompts and stock-footage keywords, in **English, French or Moroccan Darija**. Answers stream in live, as sections you can copy one by one, edit, download, and save to a personal library.
+AdGenius writes video ad scripts, Facebook and Instagram ad copy, Google Flow (Veo) video prompts and stock-footage keywords, in **English, French or Moroccan Darija**, and **turns scripts into finished video ads (MP4)** with its Video Builder. Answers stream in live, as sections you can copy one by one, edit, download, and save to a personal library.
 
 It writes with **Claude** when an Anthropic API key is set. Without one, a **built-in offline engine** writes the drafts from your own inputs, so the app runs on any laptop at no cost.
 
@@ -15,6 +15,16 @@ It writes with **Claude** when an Anthropic API key is set. Without one, a **bui
 - **Ad copy:** three angles (pain point, transformation, offer), each with primary text, headline, description and a call-to-action button.
 - **Google Flow prompts:** one shot per 8-second clip, with the camera, setting, action and the voice-over line for each. Add a **product photo** and the prompt tells Flow to keep the packaging exactly as it is.
 - **Footage keywords:** search terms in English, Arabic and Darija, plus scenes and emotional and problem visuals.
+
+**Video Builder: from script to MP4**
+- **Scenes from the script:** each timed beat of a script becomes a scene. Edit the text, the duration and the order, or start from a blank page.
+- **The video:** captions revealed word by word, with the current word highlighted. Add your product photo with a slow zoom, scene labels, progress bars and your brand name. The closing scene has a pulsing button and your website.
+- **Formats and themes:** 9:16 (Reels, TikTok, Stories), 1:1 or 16:9, in four colour themes. Darija captions are drawn right to left.
+- **Sound:** background music generated in the browser (upbeat or calm), free to use. Add your own voice-over file and the music is lowered under it.
+- **Rendering:** happens on your computer in real time (canvas + MediaRecorder), as MP4 in Chrome, Edge and Safari and WebM elsewhere. Nothing is uploaded.
+- **Starting points:** "Make a video" on any script result or saved script.
+
+![Video Builder](docs/screenshots/video.jpg)
 
 **For your work**
 - **Live streaming:** the text appears as it is written, with a Stop button.
@@ -75,8 +85,9 @@ For development with hot reload, run `npm run dev` and open http://localhost:517
 npm test
 ```
 
-26 tests with Node's built-in test runner:
+32 tests with Node's built-in test runner:
 - **Offline engine:** all three languages, timings that match the duration, no invented offers, Flow shot counts and keyword sections.
+- **Video scenes:** scripts in all three languages, and Claude-style scripts, are split into scenes whose durations add up.
 - **API:** sign-up and sign-in, forged cookies, streaming, input checks, the rate limit, library permissions between accounts, image checks and the brand kit.
 - **Claude engine, with a stand-in client** (no API key, no cost):
   - the request shape: model, caching, effort and fallback;
@@ -105,8 +116,9 @@ server/
   auth.js, db.js, config.js, seed.js
 src/
   App.jsx           App state and pages
-  components/       Layout, Dashboard, Generator, Library, Modals
+  components/       Layout, Dashboard, Generator, Library, Modals, VideoBuilder
   markup.jsx        Renders the output as section cards
+  video/            Video Builder: scenes, canvas renderer, music and recording
   api.js, tools.js, styles.css
 tests/              node:test suites
 ```
